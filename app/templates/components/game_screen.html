@@ -1,37 +1,60 @@
-<div id="game-container">
-<div class="flex flex-col min-h-full bg-gray-50">
-    <!-- Header -->
-    <header class="flex items-center justify-between p-3 bg-white border-b border-gray-200">
-        <button
-            hx-post="/reset"
-            hx-target="#game-container"
-            hx-swap="outerHTML"
-            class="text-gray-500 text-sm px-3 py-1.5 rounded active:bg-gray-100">
-            ← Back
-        </button>
-        <h1 class="font-bold text-gray-900">Soc Ops</h1>
-        <div class="w-16"></div>
-    </header>
+<div id="game-container" class="relative min-h-full w-full">
+    {% set marked_count = session.board | selectattr('is_marked') | list | length %}
+    {% set bingo_line_count = 1 if session.has_bingo else 0 %}
+    <div class="glass-card p-4 mx-auto max-w-4xl backdrop-blur-lg">
+        <header class="flex items-center justify-between mb-4">
+            <button
+                hx-post="/reset"
+                hx-target="#game-container"
+                hx-swap="outerHTML"
+                class="neon-btn px-3 py-2 text-sm font-semibold">
+                ← Back
+            </button>
 
-    <!-- Instructions -->
-    <p class="text-center text-gray-500 text-sm py-2 px-4">
-        Tap a square when you find someone who matches it.
-    </p>
+            <div class="text-center">
+                <h1 class="text-3xl font-extrabold" style="color:#ebf8ff;">Soc Ops</h1>
+                <p class="text-sm text-slate-300">Social Bingo Command Deck</p>
+            </div>
 
-    <!-- Bingo indicator -->
-    {% if session.has_bingo %}
-    <div class="bg-amber-100 text-amber-800 text-center py-2 font-semibold text-sm">
-        🎉 BINGO! You got a line!
+            <div class="text-right">
+                <span class="text-xs text-slate-300 uppercase tracking-widest">Room status</span>
+                <p class="text-md text-cyan-200">Active</p>
+            </div>
+        </header>
+
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
+            <article class="glass-card p-3 text-xs">
+                <p class="text-slate-300">Matches marked</p>
+                <p class="text-xl font-bold text-[#baffff]">{{ marked_count }}</p>
+            </article>
+            <article class="glass-card p-3 text-xs">
+                <p class="text-slate-300">Bingo lines</p>
+                <p class="text-xl font-bold text-emerald-300">{{ bingo_line_count }}</p>
+            </article>
+            <article class="glass-card p-3 text-xs">
+                <p class="text-slate-300">Remaining</p>
+                <p class="text-xl font-bold text-[#e8bf5d]">{{ 25 - marked_count }}</p>
+            </article>
+        </section>
+
+        <div class="pb-3">
+            <div class="mb-2 text-sm text-slate-300">Progress</div>
+            <div class="h-2 rounded-full bg-[rgba(88,103,161,0.3)]">
+                    <div class="progress-pill" style="width: {{ (marked_count / 25 * 100) if marked_count else 0 }}%"></div>
+        <div class="bg-[rgba(7,13,30,0.9)] p-4 rounded-xl border border-[rgba(114,153,255,0.35)] shadow-xl">
+            {% if session.has_bingo %}
+            <div class="bingo-banner">🎉 BINGO! You've got a line!</div>
+            {% endif %}
+
+            <div class="flex items-center justify-center mb-4">
+                <p class="text-sm text-slate-300">Tap a square for match confirmation.</p>
+            </div>
+
+            {% include "components/bingo_board.html" %}
+        </div>
     </div>
+
+    {% if session.show_bingo_modal %}
+        {% include "components/bingo_modal.html" %}
     {% endif %}
-
-    <!-- Board -->
-    <div class="flex-1 flex items-center justify-center p-3">
-        {% include "components/bingo_board.html" %}
-    </div>
-</div>
-
-{% if session.show_bingo_modal %}
-    {% include "components/bingo_modal.html" %}
-{% endif %}
 </div>

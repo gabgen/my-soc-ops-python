@@ -1,14 +1,21 @@
-<div class="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-xl p-6 max-w-xs w-full text-center shadow-xl animate-[bounce_0.5s_ease-out]">
-        <div class="text-5xl mb-4">🎉</div>
-        <h2 class="text-3xl font-bold text-amber-500 mb-2">BINGO!</h2>
-        <p class="text-gray-600 mb-6">You completed a line!</p>
+<div class="fixed inset-0 bg-[rgba(0,0,12,0.65)] flex items-center justify-center p-4 z-50">
+    <div class="confetti" aria-hidden="true">
+        {% for i in range(16) %}
+        <span style="left: {{ 100 * loop.index0 / 16 }}%; animation-delay: {{ (loop.index0 % 5) * 0.12 }}s;
+            width: {{ 4 + loop.index0 % 3 }}px; height: {{ 12 + loop.index0 % 5 }}px;
+            background: hsla({{ (loop.index0 * 25) % 360 }}, 95%, 65%, 0.85);"></span>
+        {% endfor %}
+    </div>
+    <div class="glass-card p-6 max-w-sm w-full text-center shadow-xl animate-[bounce_0.5s_ease-out] border-cyan-300/50">
+        <div class="text-6xl mb-4" style="text-shadow: 0 0 14px rgba(255,255,255,0.75);">🎉</div>
+        <h2 class="text-3xl font-extrabold text-cyan-100 mb-2">BINGO!</h2>
+        <p class="text-slate-200 mb-6">Line complete. Excellent reconnaissance.</p>
 
         <button
             hx-post="/dismiss-modal"
             hx-target="#game-container"
             hx-swap="outerHTML"
-            class="w-full bg-accent text-white font-semibold py-3 px-6 rounded-lg active:bg-accent-light transition-colors">
+            class="neon-btn w-full text-black font-semibold">
             Keep Playing
         </button>
     </div>

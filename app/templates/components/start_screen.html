@@ -1,25 +1,27 @@
-<div id="game-container">
-<div class="flex flex-col items-center justify-center min-h-full p-6 bg-gray-50">
-    <div class="text-center max-w-sm">
-        <h1 class="text-4xl font-bold text-gray-900 mb-2">Soc Ops</h1>
-        <p class="text-lg text-gray-600 mb-8">Social Bingo</p>
+<div id="game-container" class="glow-bg">
+    <div class="flex flex-col items-center justify-center min-h-full px-4 py-10">
+        <div class="glass-card max-w-lg p-8">
+            <div class="text-center mb-6">
+                <h1 class="text-5xl font-bold mb-2" style="color: #b9d8ff;">Soc Ops</h1>
+                <p class="text-lg text-slate-300">Realtime social bingo—find your crew, mark cards, win lines.</p>
+            </div>
 
-        <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-200 mb-8">
-            <h2 class="font-semibold text-gray-800 mb-3">How to play</h2>
-            <ul class="text-left text-gray-600 text-sm space-y-2">
-                <li>• Find people who match the questions</li>
-                <li>• Tap a square when you find a match</li>
-                <li>• Get 5 in a row to win!</li>
-            </ul>
+            <div class="p-5 rounded-xl border border-[rgba(96,147,233,0.25)] bg-[rgba(7,13,30,0.45)] mb-6">
+                <h2 class="text-xl font-semibold text-white mb-3">How to play</h2>
+                <ul class="text-sm text-slate-300 space-y-2">
+                    <li>• Scan the room mentally, find matches to each prompt.</li>
+                    <li>• Tap a tile when someone fits a clue.</li>
+                    <li>• Secure 5 marks in a line for an instant bingo win.</li>
+                </ul>
+            </div>
+
+            <button
+                hx-post="/start"
+                hx-target="#game-container"
+                hx-swap="outerHTML"
+                class="neon-btn w-full text-black font-bold text-lg pulse-glow">
+                🚀 Start Game
+            </button>
         </div>
-
-        <button
-            hx-post="/start"
-            hx-target="#game-container"
-            hx-swap="outerHTML"
-            class="w-full bg-accent text-white font-semibold py-4 px-8 rounded-lg text-lg active:bg-accent-light transition-colors">
-            Start Game
-        </button>
     </div>
-</div>
 </div>

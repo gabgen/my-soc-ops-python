@@ -3,15 +3,18 @@
 <head>
 <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#2563eb">
-    <meta name="description" content="Social Bingo - Find people who match the questions!">
+    <meta name="theme-color" content="#060718">
+    <meta name="description" content="Soc Ops - Social Bingo with a fresh neon command deck UI.">
     <title>Soc Ops - Social Bingo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/css/app.css">
     <link rel="icon" type="image/png" href="/static/favicon.png">
     <script src="/static/js/htmx.min.js"></script>
 </head>
 <body>
-    <div id="app">
+    <div id="app" class="page-enter page-enter-active">
         {% block content %}{% endblock %}
     </div>
 </body>
